@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Wonderlust</h1>
+<form method="get"action="/listings/new"><button>New</button></form>
+<ul>
+    <% for(let Listing of allListing){  %>
+    <li>
+        <a href="/listings/<%= Listing._id %>"> <%= Listing.title %> </a>
+    </li>
+      <button><a href="/listings/<%= Listing._id %>/edit">Update</a></button><br>
+      
+    <button>
+        <a href="/listings/<%= Listing._id %>?_method=Delete">Delete</a>
+    </button>
+    <br><br>
+    <%  } %> 
+   
+</ul>
+</body>
+</html>
