@@ -1,0 +1,33 @@
+<!-- <ul>
+   <li><img class="card-img-top" src=<%= listing.title %> alt="Card image cap">
+  <div class="card-body">
+    <h5 class="card-title">Card title</h5>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    <a href="#" class="btn btn-primary">Go somewhere</a>
+  </div></li>
+   <li><%= listing.description %></li>
+   <li>&#x20B9; <%= listing.price.toLocaleString("en-IN")%></li>
+   <li><%= listing.location  %></li>
+   <li><%= listing.country  %></li>
+   </ul>
+   <a href="/listings/<%=listing._id%>/edit" class="btn btn-primary">Update</a>
+   <form  action="POST" href="/listings/<%=listing._id%>?_method=Delete"><a class="btn btn-primary">Delete</a></form> -->
+
+
+
+   <form method="post"action="/listings/<%=id%>?_method=put">
+        <h3>Updating a Listing</h3>
+        <label for="title">Title:</label>
+        <input type="text"name="title"id="title"><br><br>
+        <label for="description">Description:</label>
+        <input type="text"name="description"id="description"><br><br>
+        <label for="image">Image URL:</label>
+        <input type="text"name="image"id="image"><br><br>
+        <label for="price">Price:</label>
+        <input type="number"name="price"id="price"><br><br>
+        <label for="location">Location:</label>
+        <input type="text"name="location"id="location"><br><br>
+        <label for="country">Country:</label>
+        <input type="text"name="country"id="country"><br><br>
+        <button>Submit</button>
+    </form>

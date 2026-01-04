@@ -1,5 +1,5 @@
 const mongoose=require("mongoose");
-
+const Review=require("./review.js")
 const Schema=mongoose.Schema;
 
 const listingSchema=new Schema({
@@ -7,8 +7,10 @@ const listingSchema=new Schema({
         type:String,
         required:true
     },
-    description:String,
-
+    description:{
+       type: String,
+    },
+    
     image:{
         type:String,
         default:"https://images.unsplash.com/photo-1720247521700-3bda3ce35077?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwxOXx8fGVufDB8fHx8fA%3D%3D",
@@ -16,8 +18,13 @@ const listingSchema=new Schema({
     },
         price:Number,
        locations:String,
-       country:String 
-});
+       country:String ,
+
+    review:[{
+        type:Schema.Types.ObjectId,
+        ref:"Review"
+    } ]  
+    });
 
   const Listing=mongoose.model("Listing",listingSchema);
   module.exports=Listing;

@@ -5,6 +5,7 @@ async function main(){
 };
 
 const initdata=require("./data.js");
+
 const Listing=require("../Models/listing.js");
 
 main()
@@ -16,10 +17,10 @@ main()
 });
 
 async function initDB(){
-  
     await Listing.deleteMany({});
     await Listing.insertMany(initdata.data);
-    console.log("Database initialized");}
-   
-    initDB();
+    console.log("Database initialized");
+};
+initDB();
 
+ 

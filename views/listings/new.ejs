@@ -1,26 +1,50 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <form method="post"action="/listings">
-        <h3>Creating a new Listing</h3>
-        <label for="title">Title:</label>
-        <input type="text"name="title"id="title"><br><br>
-        <label for="description">Description:</label>
-        <input type="text"name="description"id="description"><br><br>
-        <label for="image">Image URL:</label>
-        <input type="text"name="image"id="image"><br><br>
-        <label for="price">Price:</label>
-        <input type="number"name="price"id="price"><br><br>
-        <label for="location">Location:</label>
-        <input type="text"name="location"id="location"><br><br>
-        <label for="country">Country:</label>
-        <input type="text"name="country"id="country"><br><br>
-        <button>Submit</button>
-    </form>
-</body>
-</html>
+<%  layout("/layouts/boilerplate")  %>
+<div class="row newrw">
+    <div class ="col-8 offset-2">
+       <form method="post"action="/listings" class="needs-validation" novalidate >
+        <br><br>
+        <h3>Create a NewListing</h3>
+        
+        <div class="mb-3">
+            <label for="title" class="form-label">Title::</label>
+            <input type="text"name="title"id="title"class="form-control"placeholder="Enter the catchy title" required>
+          <div class="invalid-feedback">Please Enter the Title</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="description"class="form-label">Description:</label>
+            <textarea name="description"id="description"class="form-control" required></textarea> 
+            <div class="invalid-feedback">Please Enter the Descp</div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="image"class="form-label">Image URL:</label>
+            <input type="text"name="image"id="image"class="form-control" >
+            <div class="valid-feedback">Optional Field</div>
+        </div>
+        
+        <div class="row">
+            <div class="mb-3 col-md-3" >
+                <label for="price"class="form-label">Price:</label>
+                <input type="text"name="price"id="price"class="form-control"placeholder=1200 required>
+                <div class="invalid-feedback">Price is not correct</div>
+            </div>
+            
+            <div class="mb-3 col-md-7">
+                <label for="country" class="form-label">Country:</label>
+                <input type="text"name="country"id="country" class="form-control"placeholder="india" required>
+                <div class="invalid-feedback">country is not correct</div>
+            </div>
+        </div>
+        
+        
+        <div class="mb-3">
+            <label for="location"class="form-label">Location:</label>
+            <input type="text"name="location"id="location"class="form-control"placeholder="Jaipur" required>  
+            <div class="invalid-feedback">location is not correct</div>
+        </div>
+        <button class="btn btn-dark btn-clr">Submit</button>
+        </form>
+    </div>
+</div>   
+    

@@ -1,26 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
+<%  layout("/layouts/boilerplate.ejs")  %>
 <body>
-    <h1>Wonderlust</h1>
-<form method="get"action="/listings/new"><button>New</button></form>
-<ul>
+    <div><br></div>
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
     <% for(let Listing of allListing){  %>
-    <li>
-        <a href="/listings/<%= Listing._id %>"> <%= Listing.title %> </a>
-    </li>
-      <button><a href="/listings/<%= Listing._id %>/edit">Update</a></button><br>
-      
-    <button>
-        <a href="/listings/<%= Listing._id %>?_method=Delete">Delete</a>
-    </button>
-    <br><br>
+        <a href="/listings/<%= Listing._id%>" class="listing-link">
+        <div class="card col" >
+            <img src=<%= Listing.image %>
+            class="card-img-top" 
+            alt="Listing_image" 
+            style="height: 20rem;"/>
+            <div class="card-img-overlay">
+            </div>
+            <div class="card-body">
+            <h5 class="card-title"><%= Listing.title %></h5>
+            <p class="card-text"><%=  Listing.price%> / night<br>
+                                 <%= Listing.location %><br> 
+                                
+            </p>
+            </div>
+        </div>
     <%  } %> 
-   
-</ul>
+    </div> 
+</a>
+   <br><br>
 </body>
-</html>
